@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown';
 const BANNER = `/**
  * @name pie
- * @version 1.0.0
+ * @version 1.0.1
  * @author MahdiDevRoom
  * @license MIT
  * @see https://github.com/MahdiDevRoom/pie

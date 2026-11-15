@@ -1,6 +1,6 @@
 {
   "name": "pie",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "MahdiDevRoom",
   "license": "MIT",
   "type": "module",
@@ -12,11 +12,10 @@
     "tsdown": "tsdown -w",
     "dev": "node --watch=dist test",
     "test": "node test",
-    "build": "tsdown && prettier --write dist/"
+    "build": "tsdown"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "prettier": "^3.10.1",
     "tsdown": "^0.23.4",
     "typescript": "^7.0.2"
   },

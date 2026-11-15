@@ -1,6 +1,6 @@
 /**
  * @name pie
- * @version 1.0.0
+ * @version 1.0.1
  * @author MahdiDevRoom
  * @license MIT
  * @see https://github.com/MahdiDevRoom/pie
@@ -202,49 +202,9 @@ declare const DEFAULT_PROGRESS: {
     bold: boolean;
   };
 };
-type Effect =
-  | "bold"
-  | "dim"
-  | "italic"
-  | "underline"
-  | "blink"
-  | "inverse"
-  | "hidden"
-  | "strikethrough";
-type Colors =
-  | "black"
-  | "brightBlack"
-  | "red"
-  | "brightRed"
-  | "green"
-  | "brightGreen"
-  | "yellow"
-  | "brightYellow"
-  | "blue"
-  | "brightBlue"
-  | "magenta"
-  | "brightMagenta"
-  | "cyan"
-  | "brightCyan"
-  | "white"
-  | "brightWhite";
-type BgColors =
-  | "bgBlack"
-  | "bgBrightBlack"
-  | "bgRed"
-  | "bgBrightRed"
-  | "bgGreen"
-  | "bgBrightGreen"
-  | "bgYellow"
-  | "bgBrightYellow"
-  | "bgBlue"
-  | "bgBrightBlue"
-  | "bgMagenta"
-  | "bgBrightMagenta"
-  | "bgCyan"
-  | "bgBrightCyan"
-  | "bgWhite"
-  | "bgBrightWhite";
+type Effect = 'bold' | 'dim' | 'italic' | 'underline' | 'blink' | 'inverse' | 'hidden' | 'strikethrough';
+type Colors = 'black' | 'brightBlack' | 'red' | 'brightRed' | 'green' | 'brightGreen' | 'yellow' | 'brightYellow' | 'blue' | 'brightBlue' | 'magenta' | 'brightMagenta' | 'cyan' | 'brightCyan' | 'white' | 'brightWhite';
+type BgColors = 'bgBlack' | 'bgBrightBlack' | 'bgRed' | 'bgBrightRed' | 'bgGreen' | 'bgBrightGreen' | 'bgYellow' | 'bgBrightYellow' | 'bgBlue' | 'bgBrightBlue' | 'bgMagenta' | 'bgBrightMagenta' | 'bgCyan' | 'bgBrightCyan' | 'bgWhite' | 'bgBrightWhite';
 type RgbColors = `rgb(${number} ${number} ${number})`;
 type CodeColors = `code(${number})`;
 type ColorValue = Colors | RgbColors | CodeColors;
@@ -264,20 +224,8 @@ interface StyledBlock {
   text: string;
   style: Style;
 }
-type Encoding =
-  | "utf8"
-  | "utf-8"
-  | "ascii"
-  | "latin1"
-  | "binary"
-  | "base64"
-  | "base64url"
-  | "hex"
-  | "ucs2"
-  | "ucs-2"
-  | "utf16le"
-  | "utf-16le";
-type AlignType = "left" | "center" | "right";
+type Encoding = 'utf8' | 'utf-8' | 'ascii' | 'latin1' | 'binary' | 'base64' | 'base64url' | 'hex' | 'ucs2' | 'ucs-2' | 'utf16le' | 'utf-16le';
+type AlignType = 'left' | 'center' | 'right';
 type UIAlignType = (text: string, align?: AlignType, width?: number) => string;
 type UICenterType = (text: string, width?: number) => string;
 interface CheckboxOptions {
@@ -286,7 +234,7 @@ interface CheckboxOptions {
   styleOn?: Style;
   styleOff?: Style;
 }
-type CheckboxVariant = "radio" | "switch";
+type CheckboxVariant = 'radio' | 'switch';
 interface UICheckboxType {
   (status?: boolean): string;
   custom(status: boolean, opts?: CheckboxOptions): string;
@@ -303,53 +251,12 @@ interface UIPadType {
   start(text: string, pad: number): string;
   end(text: string, pad: number): string;
 }
-type UITagType = (
-  text: string,
-  variant?: "info" | "error" | "warning" | "success" | "debug" | "tip" | "text",
-) => string;
+type UITagType = (text: string, variant?: 'info' | 'error' | 'warning' | 'success' | 'debug' | 'tip' | 'text') => string;
 type UIWrapType = (text: string, width: number) => string;
-type BadgeIcon =
-  | "check"
-  | "uncheck"
-  | "success"
-  | "error"
-  | "warning"
-  | "info"
-  | "question"
-  | "dot"
-  | "at"
-  | "hash"
-  | "dollar"
-  | "percent"
-  | "amp"
-  | "star"
-  | "plus"
-  | "minus"
-  | "greater"
-  | "less"
-  | "slash"
-  | "pipe"
-  | "tilde"
-  | "caret"
-  | "equals"
-  | "backslash"
-  | "circle"
-  | "square"
-  | "diamond"
-  | "heart"
-  | "triangle"
-  | "circleFilled"
-  | "squareFilled"
-  | "diamondFilled"
-  | "heartFilled"
-  | "triangleFilled";
+type BadgeIcon = 'check' | 'uncheck' | 'success' | 'error' | 'warning' | 'info' | 'question' | 'dot' | 'at' | 'hash' | 'dollar' | 'percent' | 'amp' | 'star' | 'plus' | 'minus' | 'greater' | 'less' | 'slash' | 'pipe' | 'tilde' | 'caret' | 'equals' | 'backslash' | 'circle' | 'square' | 'diamond' | 'heart' | 'triangle' | 'circleFilled' | 'squareFilled' | 'diamondFilled' | 'heartFilled' | 'triangleFilled';
 type UIBadgeType = (icon: BadgeIcon, color: Colors) => string;
 type ListItem = string | number | boolean | ListItem[];
-type UIListType = (
-  items: ListItem[],
-  icon?: BadgeIcon | BadgeIcon[],
-  color?: Colors,
-) => string;
+type UIListType = (items: ListItem[], icon?: BadgeIcon | BadgeIcon[], color?: Colors) => string;
 type TableCell = string | number | boolean;
 interface TableCorners {
   topLeft?: string;
@@ -386,7 +293,7 @@ interface UITableType {
   custom(data: TableCell[][], opts?: TableOptions): string;
 }
 type ProgressFrame = [string, string] | string;
-type PercentPosition = "start" | "end";
+type PercentPosition = 'start' | 'end';
 interface ProgressOptions {
   width?: number;
   filled?: string;
@@ -528,56 +435,7 @@ interface WinType {
   off<K extends WinEventName>(event: K, callback: WinListener<K>): void;
 }
 declare const win: WinType;
-interface InkType {
-  bold: InkType;
-  dim: InkType;
-  italic: InkType;
-  underline: InkType;
-  blink: InkType;
-  inverse: InkType;
-  hidden: InkType;
-  strikethrough: InkType;
-  black: InkType;
-  brightBlack: InkType;
-  red: InkType;
-  brightRed: InkType;
-  green: InkType;
-  brightGreen: InkType;
-  yellow: InkType;
-  brightYellow: InkType;
-  blue: InkType;
-  brightBlue: InkType;
-  magenta: InkType;
-  brightMagenta: InkType;
-  cyan: InkType;
-  brightCyan: InkType;
-  white: InkType;
-  brightWhite: InkType;
-  bgBlack: InkType;
-  bgBrightBlack: InkType;
-  bgRed: InkType;
-  bgBrightRed: InkType;
-  bgGreen: InkType;
-  bgBrightGreen: InkType;
-  bgYellow: InkType;
-  bgBrightYellow: InkType;
-  bgBlue: InkType;
-  bgBrightBlue: InkType;
-  bgMagenta: InkType;
-  bgBrightMagenta: InkType;
-  bgCyan: InkType;
-  bgBrightCyan: InkType;
-  bgWhite: InkType;
-  bgBrightWhite: InkType;
-  rgb(r: number, g: number, b: number): InkType;
-  bgRgb(r: number, g: number, b: number): InkType;
-  code(c: number): InkType;
-  bgCode(c: number): InkType;
-  reset: InkType;
-  render: InkType;
-  (text?: string | null, reset?: boolean): string;
-}
-declare const ink: InkType;
+declare const ink: import("dye").InkType;
 declare const ui: UIType;
 declare const Pie: {
   newline(repead?: number): void;
@@ -604,7 +462,7 @@ declare const Pie: {
   readchar(question?: string, encode?: Encoding): Promise<string>;
   version: string;
   cursor: CursorType;
-  ink: InkType;
+  ink: import("dye").InkType;
   os: OSType;
   ui: UIType;
   win: WinType;
