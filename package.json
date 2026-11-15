@@ -1,0 +1,26 @@
+{
+  "name": "pie",
+  "version": "1.0.0",
+  "author": "MahdiDevRoom",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "private": true,
+  "scripts": {
+    "tsdown": "tsdown -w",
+    "dev": "node --watch=dist test",
+    "test": "node test",
+    "build": "tsdown && prettier --write dist/"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "prettier": "^3.10.1",
+    "tsdown": "^0.23.4",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dye": "github:mahdidevroom/dye"
+  }
+}
