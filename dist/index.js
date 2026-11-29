@@ -1,6 +1,6 @@
 /**
  * @name pie
- * @version 1.0.1
+ * @version 1.0.2
  * @author MahdiDevRoom
  * @license MIT
  * @see https://github.com/MahdiDevRoom/pie
@@ -28,7 +28,7 @@ const ANSI = {
 	restorePos: "\x1B[u",
 	hide: "\x1B[?25l",
 	show: "\x1B[?25h",
-	bell: "a",
+	bell: "\x07",
 	clear: "\x1Bc",
 	clearScreen: "\x1B[2J",
 	clearLine: "\x1B[2K",
@@ -291,7 +291,7 @@ const io = {
 		this.print(ANSI.disableAltScroll);
 	},
 	async readline(question) {
-		this.echo(question);
+		if (question) this.echo(question);
 		const RL = READLINE.createInterface({
 			input: STDIN,
 			output: STDOUT,
@@ -423,8 +423,6 @@ const win = {
 		if (message) STDOUT.write(message + "\n");
 		EXIT(code);
 	},
-	filename: () => import.meta.filename,
-	dirname: () => import.meta.dirname,
 	pathSep: () => PATH.sep,
 	sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 	on: (event, callback) => {
@@ -713,7 +711,7 @@ const ui = {
 };
 // src/index.ts
 const Pie = {
-	version: "1.0.1",
+	version: "1.0.2",
 	cursor,
 	ink,
 	...io,

@@ -1,6 +1,6 @@
 /**
  * @name pie
- * @version 1.0.1
+ * @version 1.0.2
  * @author MahdiDevRoom
  * @license MIT
  * @see https://github.com/MahdiDevRoom/pie
@@ -426,8 +426,6 @@ interface WinType {
   env(key: string): string | undefined;
   env(): NodeJS.ProcessEnv;
   exit(message?: string, code?: number): never;
-  filename(): string;
-  dirname(): string;
   pathSep(): string;
   sleep(ms: number): Promise<void>;
   on<K extends WinEventName>(event: K, callback: WinListener<K>): void;

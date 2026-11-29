@@ -25,8 +25,6 @@ export interface WinType {
   env(): NodeJS.ProcessEnv;
   exit(message?: string, code?: number): never;
 
-  filename(): string;
-  dirname(): string;
   pathSep(): string;
 
   sleep(ms: number): Promise<void>;
@@ -68,8 +66,6 @@ export const win: WinType = {
     if (message) STDOUT.write(message + '\n');
     EXIT(code);
   },
-  filename: () => import.meta.filename,
-  dirname: () => import.meta.dirname,
   pathSep: () => PATH.sep,
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   on: (event, callback) => {

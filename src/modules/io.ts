@@ -92,7 +92,7 @@ export const io: IOType = {
     this.print(ANSI.disableAltScroll);
   },
   async readline(question) {
-    this.echo(question);
+    if (question) this.echo(question);
 
     const RL = READLINE.createInterface({
       input: STDIN,

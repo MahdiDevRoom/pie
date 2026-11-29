@@ -14,7 +14,7 @@ export const ANSI = {
   restorePos: '\x1b[u',
   hide: '\x1b[?25l',
   show: '\x1b[?25h',
-  bell: '\a',
+  bell: '\x07',
   clear: '\x1Bc',
   clearScreen: '\x1b[2J',
   clearLine: '\x1b[2K',
